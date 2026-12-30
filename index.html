@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 <tr><td>4. Chuyển cặp e để đủ octet</td><td>Mỗi S góp 1 cặp: S=C=S</td><td>1 O góp 1 cặp: O=S–O</td><td>1 O góp 1 cặp: 1 S=O, 2 S–O</td></tr>
 </table></div>
 <p>Nguyên tử trung tâm: ở CS₂ là C (cần thêm 4 e, nhiều nhất). Ở SO₂ và SO₃, S và O đều cần 2 e nên chọn S vì độ âm điện nhỏ hơn.</p>
-<p>SO₂ và SO₃ có cộng hưởng: liên kết đôi có thể nằm ở bất kỳ O nào, nên các liên kết S–O thực tế dài bằng nhau. Một số sách vẽ S mở rộng octet (O=S=O, SO₃ có 3 liên kết đôi); hãy theo cách thầy cô yêu cầu.</p>
+<p>SO₂ và SO₃ có cộng hưởng: liên kết đôi có thể nằm ở bất kỳ O nào, nên các liên kết S–O thực tế dài bằng nhau. Ngoài cách viết theo quy tắc octet ở trên, còn có cách viết S mở rộng octet (SO₂ có 2 liên kết đôi, SO₃ có 3 liên kết đôi).</p>
 
 <h2>So sánh góc liên kết trên MolView với VSEPR</h2>
 <div class="w"><table>
@@ -48,11 +48,11 @@ button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 <tr><td>CH₄</td><td>AX₄, tứ diện</td><td>109,5°</td><td>109,5°</td><td>……</td></tr>
 <tr><td>H₂O</td><td>AX₂E₂, góc</td><td>nhỏ hơn 109,5°</td><td>104,5°</td><td>……</td></tr>
 </table></div>
-<ol><li>Mở molview.org, gõ tên vào ô tìm kiếm: carbon dioxide, boron trifluoride, methane, water.</li>
-<li>Chọn công cụ đo góc (Angle) trên thanh công cụ hoặc menu của khung 3D.</li>
+<ol><li>Mở bản cũ của MolView (molview.org, chọn Continue to old app), tìm: carbon dioxide, boron trifluoride, methane, water.</li>
+<li>Trên thanh menu, chọn Jmol, Measurement, Angle.</li>
 <li>Bấm lần lượt 3 nguyên tử: ngoài, trung tâm, ngoài.</li>
-<li>Chụp màn hình có số đo và ghi vào cột cuối.</li></ol>
-<p>Nhận xét dự kiến (đối chiếu với số bạn đo): CO₂, BF₃, CH₄ khớp lý thuyết; H₂O nhỏ hơn 109,5° vì 2 cặp e riêng của O đẩy mạnh hơn cặp liên kết. Phần mềm có thể lệch vài độ do cách tính gần đúng.</p>
+<li>Ghi số đo vào bảng và chụp lại màn hình.</li></ol>
+<p>Nhận xét: góc thực nghiệm của CO₂, BF₃, CH₄ khớp dự đoán VSEPR; góc của H₂O nhỏ hơn 109,5° vì 2 cặp e riêng của O đẩy mạnh hơn cặp liên kết. Phần mềm có thể lệch vài độ do cách tính gần đúng.</p>
 </main><script>
 const q=Math.sqrt,R=a=>a*Math.PI/180,dir=a=>[Math.cos(R(a)),Math.sin(R(a)),0],
 lin=[dir(180),dir(0)],tet=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x/q(3))),
