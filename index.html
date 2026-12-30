@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liên kết hóa học: mô hình phân tử 3D</title>
+<meta name="claude:search" content="Bài thực hành hóa học về liên kết: xoay mô hình 3D, xem công thức electron, Lewis, VSEPR, lai hóa của CO2, H2O, Cl2, CS2, SO2, SO3, BF3, CH4. Có các bước viết công thức Lewis và bảng so sánh góc liên kết.">
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--card:#fff;--ink:#17233b;--mute:#5a6782;--line:#cfd9e8;--acc:#1f4bb8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101827;--card:#18233a;--ink:#e8eefb;--mute:#a6b3cd;--line:#32415f;--acc:#8fb0ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101827;--card:#18233a;--ink:#e8eefb;--mute:#a6b3cd;--line:#32415f;--acc:#8fb0ff}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 16px}h1,h2{color:var(--acc);line-height:1.25}h2{margin-top:32px}
+nav{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.view{display:grid;grid-template-columns:2fr 3fr;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.flat{background:#fff;color:#222}figure{margin:0;text-align:center;font-size:14px}svg{width:100%;height:210px;stroke:#111;fill:#111}
+.d{position:relative;background:#000;min-height:460px}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.bar{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;z-index:1}
+.bar button{background:#2c3a4d;color:#fff;border:0;font-size:14px}.bar button[aria-pressed=true]{background:#14579f}
+@media(max-width:640px){.view{grid-template-columns:1fr}.d{order:-1;min-height:360px}}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+</style></head><body><main>
+<h1>Tiết 48–52: Liên kết hóa học</h1>
+<p>Chọn phân tử. Kéo trên khung đen để xoay, lăn chuột để phóng to.</p>
+<nav id="nav"></nav>
+<div class="view"><div class="flat"><figure><svg id="e" viewBox="-110 -105 220 210"></svg><figcaption>Công thức electron</figcaption></figure>
+<figure><svg id="l" viewBox="-110 -105 220 210"></svg><figcaption>Công thức Lewis</figcaption></figure></div>
+<div class="d"><div class="bar"><button id="reset">Đặt lại</button><button id="spin" aria-pressed="false">Tự xoay</button><button id="ang" aria-pressed="false">Góc liên kết</button></div>
+<canvas id="c" aria-label="Mô hình 3D của phân tử"></canvas></div></div>
+<div id="info"></div>
+
+<h2>Các bước viết công thức Lewis của CS₂, SO₂, SO₃</h2>
+<div class="w"><table>
+<tr><th>Bước</th><th>CS₂</th><th>SO₂</th><th>SO₃</th></tr>
+<tr><td>1. Tổng e hóa trị</td><td>4 + 2×6 = 16</td><td>6 + 2×6 = 18</td><td>6 + 3×6 = 24</td></tr>
+<tr><td>2. Khung liên kết đơn</td><td>S–C–S<br>còn 12 e</td><td>O–S–O<br>còn 14 e</td><td>S nối 3 O<br>còn 18 e</td></tr>
+<tr><td>3. Điền cặp e cho nguyên tử xung quanh, còn dư đặt vào trung tâm</td><td>Mỗi S thêm 6 e; C mới có 4 e</td><td>Mỗi O thêm 6 e; S nhận 2 e, mới có 6 e</td><td>Mỗi O thêm 6 e; S mới có 6 e</td></tr>
+<tr><td>4. Chuyển cặp e để đủ octet</td><td>Mỗi S góp 1 cặp: S=C=S</td><td>1 O góp 1 cặp: O=S–O</td><td>1 O góp 1 cặp: 1 S=O, 2 S–O</td></tr>
+</table></div>
+<p>Nguyên tử trung tâm: ở CS₂ là C (cần thêm 4 e, nhiều nhất). Ở SO₂ và SO₃, S và O đều cần 2 e nên chọn S vì độ âm điện nhỏ hơn.</p>
+<p>SO₂ và SO₃ có cộng hưởng: liên kết đôi có thể nằm ở bất kỳ O nào, nên các liên kết S–O thực tế dài bằng nhau. Một số sách vẽ S mở rộng octet (O=S=O, SO₃ có 3 liên kết đôi); hãy theo cách thầy cô yêu cầu.</p>
+
+<h2>So sánh góc liên kết trên MolView với VSEPR</h2>
+<div class="w"><table>
+<tr><th>Phân tử</th><th>Dạng</th><th>Dự đoán VSEPR</th><th>Thực nghiệm</th><th>Đo trên MolView</th></tr>
+<tr><td>CO₂</td><td>AX₂, đường thẳng</td><td>180°</td><td>180°</td><td>……</td></tr>
+<tr><td>BF₃</td><td>AX₃, tam giác phẳng</td><td>120°</td><td>120°</td><td>……</td></tr>
+<tr><td>CH₄</td><td>AX₄, tứ diện</td><td>109,5°</td><td>109,5°</td><td>……</td></tr>
+<tr><td>H₂O</td><td>AX₂E₂, góc</td><td>nhỏ hơn 109,5°</td><td>104,5°</td><td>……</td></tr>
+</table></div>
+<ol><li>Mở molview.org, gõ tên vào ô tìm kiếm: carbon dioxide, boron trifluoride, methane, water.</li>
+<li>Chọn công cụ đo góc (Angle) trên thanh công cụ hoặc menu của khung 3D.</li>
+<li>Bấm lần lượt 3 nguyên tử: ngoài, trung tâm, ngoài.</li>
+<li>Chụp màn hình có số đo và ghi vào cột cuối.</li></ol>
+<p>Nhận xét dự kiến (đối chiếu với số bạn đo): CO₂, BF₃, CH₄ khớp lý thuyết; H₂O nhỏ hơn 109,5° vì 2 cặp e riêng của O đẩy mạnh hơn cặp liên kết. Phần mềm có thể lệch vài độ do cách tính gần đúng.</p>
+</main><script>
+const q=Math.sqrt,R=a=>a*Math.PI/180,dir=a=>[Math.cos(R(a)),Math.sin(R(a)),0],
+lin=[dir(180),dir(0)],tet=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x/q(3))),
+col={C:'#909090',O:'#ee1515',H:'#eeeeee',Cl:'#1ee01e',S:'#f2f22c',B:'#ffb5b5',F:'#90e050'},
+ink={C:'#555',O:'#d00',H:'#333',Cl:'#0a7d0a',S:'#77700a',B:'#96605f',F:'#48751c'};
+// 2D: nguyên tử [kí hiệu,x,y,góc các cặp e riêng]; liên kết [i,j,bậc]
+const two0=0,two=(c,x,lp)=>({a:[[c,0,0,[]],[x,-70,0,lp],[x,70,0,lp]],b:[[0,1,2],[0,2,2]]});
+const M={
+'CO₂':{t:'180°',c:'C',x:'O',d:lin,o:[2,2],g:'AX₂: đường thẳng, 180°',h:'C lai hóa sp: 2 obitan sp nằm thẳng hàng tạo 2 liên kết σ; 2 obitan p còn lại tạo 2 liên kết π với 2 O.',s:two('C','O',[90,270])},
+'H₂O':{t:'104,5°',c:'O',x:'H',d:[dir(52.25),dir(-52.25)],o:[1,1],g:'AX₂E₂: dạng góc, 104,5°',h:'O lai hóa sp³: 2 obitan lai hóa xen phủ với 1s của H, 2 obitan chứa cặp e riêng. Cặp e riêng đẩy mạnh nên góc nhỏ hơn 109,5°.',s:{a:[['O',-20,0,[145,215]],['H',30,-55,[]],['H',30,55,[]]],b:[[0,1,1],[0,2,1]]}},
+'Cl₂':{pair:1,g:'2 nguyên tử: luôn thẳng hàng. Mỗi Cl có dạng AXE₃',h:'Theo mô hình VSEPR mở rộng, mỗi Cl có 4 vùng e (sp³). Nhiều sách phổ thông giải thích đơn giản hơn: liên kết σ do 2 obitan 3p xen phủ trục, không cần lai hóa.',s:{a:[['Cl',-40,0,[90,180,270]],['Cl',40,0,[90,0,270]]],b:[[0,1,1]]}},
+'CS₂':{t:'180°',c:'C',x:'S',d:lin,o:[2,2],g:'AX₂: đường thẳng, 180°',h:'C lai hóa sp: 2 liên kết σ thẳng hàng và 2 liên kết π, tương tự CO₂.',s:two('C','S',[90,270])},
+'SO₂':{t:'≈119°',c:'S',x:'O',d:[dir(59.5),dir(-59.5)],o:[2,1],g:'AX₂E: dạng góc, khoảng 119°',h:'S lai hóa sp²: 2 obitan tạo liên kết σ, 1 obitan chứa cặp e riêng; obitan p còn lại tham gia liên kết π.',s:{a:[['S',-20,0,[180]],['O',18,-58,[230,10]],['O',18,58,[330,60,150]]],b:[[0,1,2],[0,2,1]]}},
+'SO₃':{t:'120°',c:'S',x:'O',d:[dir(270),dir(150),dir(30)],o:[2,1,1],g:'AX₃: tam giác phẳng, 120°',h:'S lai hóa sp²: 3 liên kết σ trong một mặt phẳng; obitan p vuông góc tham gia liên kết π.',s:{a:[['S',0,-10,[]],['O',0,60,[20,160]],['O',-61,-45,[120,210,300]],['O',61,-45,[240,330,60]]],b:[[0,1,2],[0,2,1],[0,3,1]]}},
+'BF₃':{t:'120°',c:'B',x:'F',d:[dir(180),dir(60),dir(300)],o:[1,1,1],g:'AX₃: tam giác phẳng, 120°',h:'B lai hóa sp². B chỉ có 6 e quanh mình (ngoại lệ octet).',s:{a:[['B',0,0,[]],['F',-70,0,[90,180,270]],['F',35,-61,[210,300,30]],['F',35,61,[330,60,150]]],b:[[0,1,1],[0,2,1],[0,3,1]]}},
+'CH₄':{t:'109,5°',c:'C',x:'H',d:tet,o:[1,1,1,1],g:'AX₄: tứ diện, 109,5°',h:'C lai hóa sp³: 4 obitan hướng về 4 đỉnh tứ diện, xen phủ với 1s của H.',s:{a:[['C',0,0,[]],['H',0,-65,[]],['H',65,0,[]],['H',0,65,[]],['H',-65,0,[]]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}}};
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');let m,rx,ry,z=1,last,spin=0,show=0;
+function draw(){const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;cv.width=w*r;cv.height=h*r;g.scale(r,r);
+const S=Math.min(w,h)*.27*z,rot=([x,y,v])=>{const X=x*Math.cos(ry)+v*Math.sin(ry),Z=-x*Math.sin(ry)+v*Math.cos(ry);return[X,y*Math.cos(rx)-Z*Math.sin(rx),y*Math.sin(rx)+Z*Math.cos(rx)]},
+P=p=>{const[x,y,v]=rot(p);return[w/2+x*S,h/2-y*S,v]},rad=n=>n=='H'?.21:n=='C'||n=='S'||n=='B'?.28:.26;
+const shade=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+const it=[],ball=(p,n)=>{const[x,y,v]=P(p),s=S*rad(n);it.push([v,()=>{const f=g.createRadialGradient(x,y-s*.1,s*.1,x,y,s);f.addColorStop(0,col[n]);f.addColorStop(.6,shade(col[n],.85));f.addColorStop(1,shade(col[n],.38));g.fillStyle=f;g.beginPath();g.arc(x,y,s,0,7);g.fill()}])};
+const stick=(a,b,n,o,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(L<1)return;const nx=-dy/L,ny=dx/L,t=S*(o>1?.07:.12);
+it.push([(a[2]+b[2])/2,()=>{for(let k=0;k<o;k++){const f=(k-(o-1)/2)*S*.17,X=nx*f,Y=ny*f,cx=(a[0]+b[0])/2+X,cy=(a[1]+b[1])/2+Y;
+const G=g.createLinearGradient(cx-nx*t/2,cy-ny*t/2,cx+nx*t/2,cy+ny*t/2);G.addColorStop(0,shade(col[n],.4));G.addColorStop(.5,col[n]);G.addColorStop(1,shade(col[n],.4));
+g.strokeStyle=G;g.lineWidth=t;g.beginPath();g.moveTo(a[0]+X,a[1]+Y);g.lineTo(b[0]+X,b[1]+Y);g.stroke()}}])};
+const bond=(a,na,b,nb,o)=>{const d=b.map((v,i)=>v-a[i]),L=Math.hypot(...d),at=l=>P(a.map((v,i)=>v+d[i]*l/L)),A=P(a),B=P(b),mid=at(L/2);
+stick(at(rad(na)*.85),mid,na,o,A,B);stick(mid,at(L-rad(nb)*.85),nb,o,A,B)};
+if(m.pair){const a=[-.75,0,0],b=[.75,0,0];ball(a,'Cl');ball(b,'Cl');bond(a,'Cl',b,'Cl',1)}
+else{const O=[0,0,0];ball(O,m.c);m.d.forEach((d,i)=>{const p=d.map(v=>v*1.25);ball(p,m.x);bond(O,m.c,p,m.x,m.o[i])})}
+it.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
+if(show){g.fillStyle='#fff';g.font='16px system-ui';g.textAlign='center';
+if(m.pair)g.fillText('Phân tử 2 nguyên tử: không có góc liên kết',w/2,h-18);else{const u=rot(m.d[0]),v=rot(m.d[1]);g.strokeStyle='#ffd84d';g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();
+for(let i=0;i<=30;i++){const t=i/30,d=u.map((x,k)=>x*(1-t)+v[k]*t);let n=Math.hypot(...d),p=d.map(x=>x/n);if(n<.05)p=[-u[1],u[0],0];const x=w/2+p[0]*S*.6,y=h/2-p[1]*S*.6;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);
+g.fillText('Góc '+m.x+'–'+m.c+'–'+m.x+': '+m.t,w/2,h-18)}}}
+function flat(id,dots){const{a,b}=m.s;let s='';const dot=(x,y)=>s+=`<circle cx="${x}" cy="${y}" r="2.4" stroke="none"/>`;
+a.forEach(([n,x,y,lp])=>{s+=`<text x="${x}" y="${y+7}" font-size="21" font-weight="600" text-anchor="middle" stroke="none" style="fill:${ink[n]}">${n}</text>`;lp.forEach(d=>{const c=Math.cos(R(d)),k=Math.sin(R(d)),X=x+c*18,Y=y+k*18;dot(X-k*4,Y+c*4);dot(X+k*4,Y-c*4)})});
+b.forEach(([i,j,o])=>{const[,x,y]=a[i],[,u,v]=a[j],t=Math.atan2(v-y,u-x),c=Math.cos(t),n=Math.sin(t),L=Math.hypot(u-x,v-y);
+for(let k=0;k<o;k++){const f=(k-(o-1)/2)*9,X=-n*f,Y=c*f;if(dots)for(const p of[L/2-4,L/2+4])dot(x+c*p+X,y+n*p+Y);else s+=`<line x1="${x+c*17+X}" y1="${y+n*17+Y}" x2="${u-c*17+X}" y2="${v-n*17+Y}" stroke-width="2"/>`}});$(id).innerHTML=s}
+function home(){z=1;rx=ry=0;if(m.c=='C'&&m.x=='H'){rx=.35;ry=.4}draw()}
+function pick(k){m=M[k];for(const b of $('nav').children)b.setAttribute('aria-pressed',b.textContent==k);
+$('info').innerHTML=`<p><b>VSEPR:</b> ${m.g}</p><p><b>Lai hóa:</b> ${m.h}</p>`;flat('e',1);flat('l');home()}
+for(const k in M){const b=document.createElement('button');b.textContent=k;b.onclick=()=>pick(k);$('nav').append(b)}
+function tick(){if(!spin)return;ry+=.012;draw();requestAnimationFrame(tick)}
+$('reset').onclick=home;
+$('spin').onclick=e=>{spin=!spin;e.target.setAttribute('aria-pressed',spin);tick()};
+$('ang').onclick=e=>{show=!show;e.target.setAttribute('aria-pressed',show);draw()};
+cv.onpointerdown=e=>{last=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>last=null;
+cv.onpointermove=e=>{if(!last)return;ry+=(e.clientX-last.clientX)*.01;rx+=(e.clientY-last.clientY)*.01;last=e;draw()};
+cv.addEventListener('wheel',e=>{e.preventDefault();z=Math.min(1.8,Math.max(.5,z*(e.deltaY<0?1.08:.93)));draw()},{passive:false});
+onresize=draw;pick('CO₂');
+</script></body></html>
